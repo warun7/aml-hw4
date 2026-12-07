@@ -156,7 +156,7 @@ def f13_features(F, M, cutoff, quarters, min_holders):
     share = cnt.div(last.groupby("mi").iss.nunique().reindex(range(len(M))).fillna(0).replace(0, 1), axis=0)
     seen = set(P[P.q == pd.Timestamp(quarters[0])].iss)
     nnew = last[~last.iss.isin(seen)].groupby("mi").iss.nunique().reindex(range(len(M)), fill_value=0)
-    share, nnew = share.to_numpy(float), nnew.to_numpy(float)
+    share, nnew = np.array(share.to_numpy(float)), np.array(nnew.to_numpy(float))  # writable copies (pandas 3)
     # an investor without a full 13F for the latest quarter (in backtests: not yet filed by the
     # decision date; at the final cutoff every investor has one) gets the average sector mix and
     # the median new-issue count, not zeros that would read as a profile

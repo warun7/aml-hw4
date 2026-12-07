@@ -1,12 +1,12 @@
-# HW4 design: who should be in the room
+# HW4 design
 
 ## Data and cutoffs
 
 Holdings: four 2025 quarter-ends, filed by 2 March 2026. Everything else is dated EDGAR data (`external.parquet`):
 
-- **Company text.** For established stocks, the latest 10-K/20-F filed before 15 August 2025, my earliest backtest date. For listings, the last full S-1/F-1 filed before listing, skipping exhibit-only amendments. I keep the 2,000-word window richest in self-description ("we are a"), net of risk-factor and offering language. all-mpnet-base-v2 and e5-large-v2, pinned and run locally, embed it; no model is asked about a company.
+- **Company text.** Established stocks: the latest 10-K/20-F filed before 15 August 2025, my earliest backtest date. Listings: the last full S-1/F-1 before listing. I keep the 2,000-word window richest in self-description, net of risk-factor and offering language. all-mpnet-base-v2 and e5-large-v2, pinned and run locally, embed it; no model is asked about a company.
 - **SIC code:** a listing's from its own prospectus cover (EDGAR's current code, possibly assigned later, differs for 17 of 97); otherwise EDGAR's.
-- **Full 13F-HRs** of every investor, 2025 quarters: about 30,000 long positions each, with filing dates.
+- **Full 13F-HRs** of every investor, 2025 quarters (~30,000 positions each), with filing dates.
 
 ## Cosine as a designed dot product
 
@@ -18,7 +18,7 @@ Company content is 32 principal components per text model, fitted only on docume
 
 ## Factors (d1–d13)
 
-The affinity matrix has two blocks:
+Affinity matrix blocks:
 
 - **Stocks with holdings history:** quarters held (0–4) plus 0.2 × content fit.
 - **Full-13F issuers, weight 0.75:** the same counts for every issuer at least three investors hold in their full 13Fs, the 197 stocks included (excluding them cost .010–.011 on Test 3). They describe each investor's whole book.
@@ -37,7 +37,7 @@ Weights: a logistic regression of October–December 2025 IPO participation on S
 
 ## Testing
 
-Two strict folds rerun all three tests using only what was public at the fold date, text transformations and scales included; evaluated listings add only their own pre-IPO filing, as in the real test.
+Two strict folds rerun all three tests using only what was public at the fold date, text transformations and scales included; evaluated listings add only their own pre-IPO filing.
 
 - **Fold A** (15 August 2025, Q1–Q2): 14 later listings, 90 pairs; Test 3 June→December, two quarters ahead like the real test.
 - **Fold B** (15 November 2025, Q1–Q3): 4 listings, 6 pairs, the only fold with IPO history; Test 3 September→December.
@@ -62,4 +62,4 @@ Propensity weights were fitted on October–December 2025 outcomes, overlapping 
 
 ## Limits
 
-Validation rests on 14 listings. The keywords classify under a third of issuers, and anything outside the 13Fs is unseen.
+Validation rests on 14 listings. The keywords classify under a third of issuers, and anything outside the 13Fs is unseen. Propensity largely sets 2026 listings' rankings (median pairwise rank correlation .74).

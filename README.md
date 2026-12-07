@@ -15,8 +15,9 @@ Then run:
 ```bash
 pip install numpy pandas pyarrow
 python make_vectors.py          # writes stocks.csv and managers.csv next to the script
-python check_tables.py stocks.csv managers.csv   # the course's checker, copied in from the course folder
 ```
+
+To check the format, copy the course's `check_tables.py` (it isn't part of this repo) next to `data/` and run `python check_tables.py stocks.csv managers.csv`.
 
 `make_vectors.py` reads only `data/` and `external.parquet`. It has no randomness and no iterative fitting: one SVD, one least-squares projection and fixed formulas. Reruns are identical, and the written tables matched exactly on macOS (Accelerate; numpy 2.3, pandas 2.3) and on Linux (OpenBLAS; numpy 2.5, pandas 3.1).
 
