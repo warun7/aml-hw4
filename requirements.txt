@@ -1,0 +1,11 @@
+# make_vectors.py (offline, reproduces the tables)
+numpy>=2.0
+pandas>=2.2
+pyarrow>=15
+scipy            # backtest/ only
+# fetch_edgar.py / fetch_13f.py / build_external.py (only to rebuild external.parquet)
+requests
+beautifulsoup4
+lxml
+torch
+sentence-transformers

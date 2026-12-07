@@ -1,0 +1,5 @@
+# supplied course data and download caches stay out of the repo
+data/
+cache/
+__pycache__/
+.DS_Store
